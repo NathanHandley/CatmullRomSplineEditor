@@ -152,11 +152,11 @@ public class MainForm : Form
             try
             {
                 var sb = new StringBuilder();
-                sb.AppendLine("Index|X|Y|Delay");
+                sb.AppendLine("Index,X,Y,Delay");
                 for (int i = 0; i < _canvas.Nodes.Count; i++)
                 {
                     var pt = _canvas.Nodes[i];
-                    sb.AppendLine($"{i}|{pt.X:F6}|{pt.Y:F6}|{_canvas.NodeDelays[i]}");
+                    sb.AppendLine($"{i},{pt.X:F6},{pt.Y:F6},{_canvas.NodeDelays[i]}");
                 }
                 File.WriteAllText(dlg.FileName, sb.ToString());
                 MessageBox.Show($"Exported {_canvas.Nodes.Count} nodes.", "Export", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -185,7 +185,7 @@ public class MainForm : Form
                 foreach (var line in lines)
                 {
                     if (string.IsNullOrWhiteSpace(line)) continue;
-                    var parts = line.Split('|');
+                    var parts = line.Split(',');
                     if (parts.Length < 3) continue;
                     if (!float.TryParse(parts[1], out float x)) continue;
                     if (!float.TryParse(parts[2], out float y)) continue;
